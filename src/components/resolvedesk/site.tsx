@@ -25,8 +25,8 @@ import orderPhoto from "@/assets/ehd-call.jpg";
 import parcelPhoto from "@/assets/ehd-parcel.jpg";
 import deliveryPhoto from "@/assets/ehd-door.jpg";
 
-const phoneLabel = "(833) 581-2461";
-const phoneHref = "tel:+18335812461";
+const phoneLabel = "XXX-XXX-XXXX";
+const phoneHref = "tel:XXXXXXXXXX";
 
 const links = [
   { href: "/#problems", label: "Common issues" },
@@ -365,7 +365,7 @@ const faqs = [
   ["My tracking says delivered but I have nothing. What now?", "Call us. We'll help you check the delivery details and gather what you need to raise it with the store or carrier."],
   ["The item arrived damaged or wrong. Can you help?", "We'll walk you through documenting it and deciding whether to ask for a return, a replacement, or a refund."],
   ["Do you work for any shopping companies?", "No, and we never pose as one. We only work for the person calling."],
-  ["How do I get started?", "Call (833) 581-2461 and tell us what happened. Keep your order number and dates close by."],
+  ["How do I get started?", "Call XXX-XXX-XXXX and tell us what happened. Keep your order number and dates close by."],
 ] as const;
 
 function FaqSection() {
