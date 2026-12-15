@@ -125,6 +125,7 @@ function HeroSection() {
         </p>
         <div className="hd-hero-actions">
           <CallButton />
+          <a className="hd-hero-phone" href={phoneHref}>{phoneLabel}</a>
           <a className="hd-link" href="#problems">What are you dealing with <ArrowRight aria-hidden="true" /></a>
         </div>
         <aside className="hd-hero-card">
