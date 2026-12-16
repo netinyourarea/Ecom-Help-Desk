@@ -83,10 +83,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [
-      { src: "https://www.googletagmanager.com/gtm.js?id=AW-18407586575", async: true },
+      { src: "https://www.googletagmanager.com/gtag/js?id=AW-18407586575", async: true },
       {
         children:
-          "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());",
+          "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'AW-18407586575');",
       },
     ],
     links: [
