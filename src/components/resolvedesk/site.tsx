@@ -5,6 +5,12 @@ import {
   ArrowUpRight,
   Boxes,
   Check,
+  Phone,
+  Store,
+  ShoppingBag,
+  Globe,
+  CalendarDays,
+  Clock,
   ShieldCheck,
   KeyRound,
   Headphones,
@@ -16,9 +22,13 @@ import {
   Truck,
   UserRound,
   MapPinned,
+  Repeat,
+  Home,
+  Wallet,
   X,
 } from "lucide-react";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { buildSupportMessage, getReturnDeadlineSummary, preferredOutcomes, shoppingIssues } from "@/lib/resolvedesk-tools";
 import logoImage from "@/assets/ecom-help-desk-logo.png";
 import heroPhoto from "@/assets/ehd-hero.jpg";
 import orderPhoto from "@/assets/ehd-call.jpg";
@@ -29,7 +39,9 @@ const phoneLabel = "(855) 202-5091";
 const phoneHref = "tel:+18552025091";
 
 const links = [
-  { href: "/#problems", label: "Common issues" },
+  { href: "/#issues", label: "Common issues" },
+  { href: "/#coverage", label: "Coverage" },
+  { href: "/#tools", label: "Free tools" },
   { href: "/#ready", label: "Before you call" },
   { href: "/#why", label: "Why us" },
   { href: "/#faqs", label: "FAQs" },
@@ -68,7 +80,7 @@ export function SiteHeader() {
             <a key={item.href} href={item.href} onClick={() => setOpen(false)}>{item.label}</a>
           ))}
         </nav>
-        <span className="hd-header-call"><CallButton label="Call us" /></span>
+        <span className="hd-header-call"><a aria-label={`Call ${phoneLabel}`} className="hd-btn hd-btn-small" href={phoneHref}><Phone aria-hidden="true" /> <span className="hd-call-num">{phoneLabel}</span></a></span>
         <button aria-expanded={open} aria-label={open ? "Close navigation" : "Open navigation"} className="hd-menu-toggle" onClick={() => setOpen((v) => !v)} type="button">
           {open ? <X /> : <Menu />}
         </button>
@@ -88,7 +100,7 @@ export function SiteFooter() {
           </div>
           <div className="hd-footer-col">
             <h2>On this site</h2>
-            <a href="/#problems">Common issues</a>
+            <a href="/#issues">Common issues</a>
             <a href="/#ready">Before you call</a>
             <a href="/#faqs">FAQs</a>
           </div>
@@ -119,15 +131,21 @@ function HeroSection() {
       <img alt="A smiling support agent wearing a headset at her desk" className="hd-hero-img" fetchPriority="high" height={1152} src={heroPhoto} width={1536} />
       <div aria-hidden="true" className="hd-hero-shade" />
       <div className="hd-wrap hd-hero-in">
-        <h1>Trouble with an online order? Work out your next move.</h1>
+        <h1>Shopping problem? Get a clear next step.</h1>
         <p className="hd-hero-sub">
-          Waiting on a parcel, chasing a refund, or stuck on a return? Ecom Help Desk is an independent phone desk that helps you understand your options and get ready to contact the store.
+          Missing parcel, stuck refund, double charge, or locked out of your store account? Ecom Help Desk is an independent phone desk. We talk it through with you, explain your options, and help you get ready to contact the store.
         </p>
         <div className="hd-hero-actions">
           <CallButton />
           <a className="hd-hero-phone" href={phoneHref}>{phoneLabel}</a>
-          <a className="hd-link" href="#problems">What are you dealing with <ArrowRight aria-hidden="true" /></a>
+          <a className="hd-link" href="#issues">What are you dealing with <ArrowRight aria-hidden="true" /></a>
         </div>
+        <ul className="hd-hero-points">
+          <li><Check aria-hidden="true" /> Talk to a real person, not a chatbot</li>
+          <li><Check aria-hidden="true" /> Missing parcels, refunds, returns, billing and delivery problems</li>
+          <li><Check aria-hidden="true" /> Any store or marketplace, any order</li>
+          <li><Check aria-hidden="true" /> We never ask for passwords or card numbers</li>
+        </ul>
         <aside className="hd-hero-card">
           <b>Before you call</b>
           Keep your order number and dates nearby. <a href="#ready">See the checklist</a>
@@ -141,7 +159,7 @@ function TrustBar() {
   const items = [
     { icon: ShieldCheck, title: "Independent", copy: "We are not the store, the carrier, or your bank." },
     { icon: KeyRound, title: "No account access", copy: "We never ask for passwords or verification codes." },
-    { icon: Headphones, title: "Talk to a person", copy: "One phone call to sort out your next step." },
+    { icon: Headphones, title: "Talk to a person", copy: "No chatbot loop. One call to sort out your next step." },
   ];
   return (
     <div className="hd-trust">
@@ -151,6 +169,136 @@ function TrustBar() {
         ))}
       </div>
     </div>
+  );
+}
+
+function StatsStrip() {
+  const stats = [
+    ["Any store", "Marketplaces and shops"],
+    ["Real people", "No bots, no ticket queue"],
+    ["Independent", "Not the store or carrier"],
+    ["Free tools", "No sign-up needed"],
+  ];
+  return (
+    <div className="hd-stats">
+      <div className="hd-wrap hd-stats-in">
+        {stats.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}
+      </div>
+    </div>
+  );
+}
+
+const coverage = [
+  { icon: Store, title: "Large marketplaces", copy: "Tracking, returns, refunds and missing-item questions on big online marketplaces." },
+  { icon: ShoppingBag, title: "Independent stores", copy: "Small shops and direct brands: checkout, shipping and exchange questions." },
+  { icon: Boxes, title: "Grocery and essentials", copy: "Missing items, substitutions, delivery windows and charges." },
+  { icon: Globe, title: "Apps and subscriptions", copy: "Renewals, cancellations, double billing and access problems." },
+];
+
+function CoverageSection() {
+  return (
+    <section className="hd-section" id="coverage">
+      <div className="hd-wrap">
+        <h2 className="hd-h2">One number for everywhere you shop.</h2>
+        <p className="hd-lede">Marketplaces, independent stores, apps and subscriptions. If you bought it online, we can help you work out your next step.</p>
+        <div className="hd-coverage-grid">
+          {coverage.map(({ icon: Icon, title, copy }) => (
+            <article className="hd-coverage-card" key={title}>
+              <Icon aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function todayIso() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+function addDays(iso: string, days: number) {
+  const [y = 0, m = 1, d = 1] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days));
+}
+
+const fmt = (d: Date) => d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+function DatePlanner() {
+  const [start, setStart] = useState(todayIso());
+  const [days, setDays] = useState(30);
+  const valid = /^\d{4}-\d{2}-\d{2}$/.test(start);
+  const deadline = valid ? addDays(start, days).toISOString().slice(0, 10) : "";
+  const summary = valid ? getReturnDeadlineSummary(deadline, todayIso()) : null;
+  return (
+    <article className="hd-tool">
+      <CalendarDays aria-hidden="true" className="hd-ready-icon" />
+      <h3>Return and refund date planner</h3>
+      <p className="hd-tool-intro">Enter the date and the store's stated window to see the date to watch. It's only a planning aid.</p>
+      <div className="hd-fields">
+        <label className="hd-field"><span>Order or delivery date</span><input onChange={(e) => setStart(e.target.value)} type="date" value={start} /></label>
+        <label className="hd-field"><span>Window (days)</span>
+          <select onChange={(e) => setDays(Number(e.target.value))} value={days}>
+            {[7, 14, 30, 45, 60, 90].map((n) => <option key={n} value={n}>{n} days</option>)}
+          </select>
+        </label>
+      </div>
+      {summary && (
+        <div aria-live="polite" className={`hd-result ${summary.isPassed ? "hd-result-past" : ""}`}>
+          <small>Date to watch</small>
+          <strong>{fmt(addDays(start, days))}</strong>
+          <span>
+            {summary.isToday ? "That's today. Contact the store now." : summary.isPassed ? `This date passed ${Math.abs(summary.daysRemaining)} day(s) ago. Check the store's policy or call us.` : `${summary.daysRemaining} day(s) from today.`}
+          </span>
+        </div>
+      )}
+      <p className="hd-fine">Always confirm the actual window with the store.</p>
+    </article>
+  );
+}
+
+function MessageBuilder() {
+  const [issue, setIssue] = useState<string>(shoppingIssues[0]);
+  const [outcome, setOutcome] = useState<string>(preferredOutcomes[0]);
+  const [order, setOrder] = useState("");
+  const [details, setDetails] = useState("");
+  const [copied, setCopied] = useState(false);
+  const draft = buildSupportMessage(issue, details, order, outcome);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(draft); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { setCopied(false); }
+  };
+  return (
+    <article className="hd-tool">
+      <MessageSquareText aria-hidden="true" className="hd-ready-icon" />
+      <h3>Message builder</h3>
+      <p className="hd-tool-intro">Draft a short, polite message to send the store. It stays in your browser.</p>
+      <div className="hd-fields">
+        <label className="hd-field"><span>Issue</span><select onChange={(e) => setIssue(e.target.value)} value={issue}>{shoppingIssues.map((i) => <option key={i}>{i}</option>)}</select></label>
+        <label className="hd-field"><span>What you'd like</span><select onChange={(e) => setOutcome(e.target.value)} value={outcome}>{preferredOutcomes.map((i) => <option key={i}>{i}</option>)}</select></label>
+        <label className="hd-field"><span>Order number</span><input onChange={(e) => setOrder(e.target.value)} placeholder="e.g. 123-4567890" type="text" value={order} /></label>
+        <label className="hd-field"><span>What happened</span><input onChange={(e) => setDetails(e.target.value)} placeholder="Short description" type="text" value={details} /></label>
+      </div>
+      <label className="hd-field hd-draft"><span>Your draft</span><textarea readOnly rows={7} value={draft} /></label>
+      <div className="hd-actions"><button className="hd-btn hd-btn-ink hd-btn-small" onClick={copy} type="button">{copied ? "Copied" : "Copy message"}</button></div>
+    </article>
+  );
+}
+
+function ToolsSection() {
+  return (
+    <section className="hd-section hd-tools" id="tools">
+      <div className="hd-wrap">
+        <h2 className="hd-h2">Try it yourself first.</h2>
+        <p className="hd-lede">No sign-up and nothing leaves your browser. Still stuck after that? Call us.</p>
+        <div className="hd-tools-grid">
+          <DatePlanner />
+          <MessageBuilder />
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -218,7 +366,64 @@ const problems = [
     gather: ["The delivery time and any photo from the carrier", "Notes from neighbors or building staff", "The address shown on the tracking page"],
     ask: ["Where exactly was it left?", "Can the carrier confirm the location?", "Will you reship or refund if it can't be found?"],
   },
+  {
+    id: "subscription",
+    tab: "Subscriptions and renewals",
+    icon: Repeat,
+    title: "A subscription charged you when it shouldn't have",
+    intro: "Surprise renewals, free trials that turned into paid plans, and cancellations that didn't stick are common. Pin down what you signed up for and when.",
+    gather: ["The sign-up or trial confirmation email", "Statement lines showing each charge", "Any cancellation confirmation or screenshot"],
+    ask: ["When did this plan start and renew?", "Was my cancellation received, and when?", "Can the recent charge be refunded?"],
+  },
+  {
+    id: "address",
+    tab: "Wrong address or reroute",
+    icon: Home,
+    title: "It's heading to the wrong address",
+    intro: "Typos, old saved addresses, and moves happen. The sooner the store and carrier know, the more options there usually are.",
+    gather: ["The address on the order and the one you wanted", "Order number and tracking number", "Time of the order, since some stores only edit early"],
+    ask: ["Can the address still be changed?", "Can the carrier hold or redirect it?", "What happens if it is returned to the sender?"],
+  },
+  {
+    id: "wrongrefund",
+    tab: "Refund went the wrong way",
+    icon: Wallet,
+    title: "The refund isn't what you expected",
+    intro: "Store credit instead of money back, a partial amount, or a different card. Compare what you were promised with what you received.",
+    gather: ["The refund confirmation and amount", "The return policy at time of purchase", "Your original payment method"],
+    ask: ["Why was this amount or method used?", "Can the difference be refunded to my original payment method?", "When will it appear?"],
+  },
 ] as const;
+
+const issueCards = [
+  { icon: PackageSearch, title: "Order not received", copy: "Marked delivered but nothing arrived, stuck in transit, or no tracking update for days? We help you trace the facts and plan your request.", tab: "missing" },
+  { icon: RotateCcw, title: "Refund and return requests", copy: "Wrong item, not as described, or you simply changed your mind? We walk through the return steps and how to chase the refund.", tab: "returns" },
+  { icon: Receipt, title: "Payment and billing", copy: "Charged twice, wrong amount, or a charge you don't recognize? We help you line up the charges, order by order.", tab: "payment" },
+  { icon: UserRound, title: "Account and login trouble", copy: "Locked out or access suspended? We help you prepare for the store's official recovery process. We never need your password.", tab: "account" },
+  { icon: Truck, title: "Delivery and tracking", copy: "Tracking frozen, address wrong, or delivery rescheduled again? We help you work out who to ask and what to say.", tab: "tracking" },
+  { icon: Boxes, title: "Damaged or wrong item", copy: "Arrived broken or not what you ordered? We help you document it and ask for a replacement or refund.", tab: "damaged" },
+] as const;
+
+function IssueGrid() {
+  return (
+    <section className="hd-section hd-issues" id="issues">
+      <div className="hd-wrap">
+        <h2 className="hd-h2">Any shopping issue. One call.</h2>
+        <p className="hd-lede">Missing, broken, late, charged twice, or locked out? Tell us what happened and we'll talk through your next step.</p>
+        <div className="hd-issue-grid">
+          {issueCards.map(({ icon: Icon, title, copy }) => (
+            <article className="hd-issue-card" key={title}>
+              <Icon aria-hidden="true" />
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <a className="hd-issue-call" href={phoneHref}><Phone aria-hidden="true" /> {phoneLabel}</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ProblemFinder() {
   const [active, setActive] = useState<(typeof problems)[number]["id"]>("missing");
@@ -227,8 +432,8 @@ function ProblemFinder() {
   return (
     <section className="hd-section" id="problems">
       <div className="hd-wrap">
-        <h2 className="hd-h2">Which of these sounds like you?</h2>
-        <p className="hd-lede">Choose your situation to see what to collect and what to ask before you pick up the phone.</p>
+        <h2 className="hd-h2">Not sure where to start? Pick your situation.</h2>
+        <p className="hd-lede">See what to collect and what to ask before you pick up the phone.</p>
         <div className="hd-finder">
           <div aria-label="Shopping problems" className="hd-finder-tabs" role="tablist">
             {problems.map((p) => {
@@ -265,7 +470,7 @@ function ReadySection() {
     <section className="hd-section hd-tools" id="ready">
       <div className="hd-wrap">
         <h2 className="hd-h2">Have this ready when you call.</h2>
-        <p className="hd-lede">You don't need everything. The more you have, the faster we can help you sort out your next step.</p>
+        <p className="hd-lede">You don't need everything, and you can still call if something is missing. The more you have, the faster we can help you sort out your next step.</p>
         <div className="hd-ready-grid">
           {readyItems.map(({ icon: Icon, title, items }) => (
             <article className="hd-tool" key={title}>
@@ -282,10 +487,10 @@ function ReadySection() {
 }
 
 const benefits = [
-  ["Plain-language answers", "No jargon. We explain how returns, refunds, and deliveries usually work."],
-  ["Organized details", "Know which order information and proof are worth having within reach."],
-  ["A clearer conversation", "Walk into your next contact with the store knowing what to ask."],
-  ["Independent view", "We work for you, not for the retailer, carrier, or bank."],
+  ["Real people, plain answers", "No scripts and no bots. We explain how returns, refunds, and deliveries usually work, without jargon."],
+  ["Any store, any order", "Marketplaces, independent shops, grocery, apps and subscriptions. One number covers them."],
+  ["Refunds and returns, prepared properly", "We help you get the dates, photos, and wording in order so your request is clear."],
+  ["Clear and upfront", "We tell you what we can and can't do before you act. Independent, and never the store, carrier, or bank."],
 ];
 
 function WhySection() {
@@ -293,7 +498,7 @@ function WhySection() {
     <section className="hd-section" id="why">
       <div className="hd-wrap">
         <h2 className="hd-h2">Why people call Ecom Help Desk.</h2>
-        <p className="hd-lede">Online shopping problems get messy fast. We help you slow down and see the whole picture.</p>
+        <p className="hd-lede">Store chat bots and endless hold queues waste your time. We help you see the whole picture and decide the next step.</p>
         <div className="hd-why-grid">
           {benefits.map(([t, d]) => <div className="hd-why-item" key={t}><h3>{t}</h3><p>{d}</p></div>)}
         </div>
@@ -306,11 +511,13 @@ const canDo = [
   ["Explain how returns and refunds usually work", "So the store's answers make sense."],
   ["Help you collect the right proof", "Order numbers, tracking, photos, dates."],
   ["Prepare your questions", "So you ask once and get a clear answer."],
+  ["Plan your follow-up", "Which dates to watch and when to escalate to the carrier or your card provider."],
 ];
 const cannotDo = [
   ["Issue a refund or replacement", "Only the store or payment provider can."],
   ["Log in to your accounts", "Never share a password or verification code with anyone."],
   ["Promise a result", "Outcomes depend on the store's policy and your rights."],
+  ["Contact the store for you", "You make the request. We help you make it a good one."],
 ];
 
 function ScopeSection() {
@@ -346,11 +553,11 @@ function StepsSection() {
       <div className="hd-steps-grid">
         <div className="hd-steps-photo"><img alt="A customer on the phone about an order, with a laptop and notebook open" className="hd-photo" height={1152} loading="lazy" src={orderPhoto} width={1536} /></div>
         <div className="hd-steps-copy">
-          <h2 className="hd-h2">What happens when you call.</h2>
+          <h2 className="hd-h2">Help in 3 simple steps.</h2>
           <ol className="hd-steps-list">
-            <li><h3>Tell us what happened</h3><p>Describe the order, the problem, and anything you have already tried.</p></li>
-            <li><h3>Understand your options</h3><p>We explain how these cases usually work and which details are worth having.</p></li>
-            <li><h3>Take the next step</h3><p>You contact the retailer, carrier, or payment provider with a clear request.</p></li>
+            <li><h3>Call us and explain once</h3><p>Describe the order, what went wrong, and what you have already tried. A person listens.</p></li>
+            <li><h3>Understand your options</h3><p>We explain how these cases usually work, which details matter, and what to ask the store for.</p></li>
+            <li><h3>Leave with a plan</h3><p>You contact the retailer, carrier, or payment provider with a clear request and a checklist of what to send.</p></li>
           </ol>
         </div>
       </div>
@@ -360,11 +567,15 @@ function StepsSection() {
 
 const faqs = [
   ["Are you the store's official support line?", "No. Ecom Help Desk is independent and has no affiliation with any retailer or marketplace. We can't speak for them or see their records."],
+  ["My parcel says delivered but I don't have it. What should I do?", "Check around the property and with neighbors first, then call us. We'll help you collect the delivery details and plan how to raise it with the store and carrier."],
+  ["How long does an online refund take?", "It varies. Stores often take several business days to process a return, and your bank or card provider can take longer after that. We can help you work out which stage you're waiting on."],
+  ["How do I return something I bought online?", "Start with the store's return policy and its return instructions. Call us and we'll help you check the window, gather proof, and prepare what to ask for."],
+  ["I was charged twice. Can you help?", "We can help you compare the charges with your order confirmations, note whether one is a pending hold, and prepare your request. Only the store or your payment provider can reverse a charge."],
+  ["I'm locked out of my store account. Can you help?", "We can help you prepare for the store's official recovery process. We can't log in for you and we never need your password."],
   ["Can you refund my order or send a replacement?", "No. Only the retailer or your payment provider can do that. We help you understand the process and prepare what to say."],
-  ["Will you ask for my password or card number?", "Never. Don't share passwords, verification codes, or full card details with anyone who contacts you about an order."],
   ["Will I definitely get my money back?", "We can't promise that. The result depends on the store's policy, how and when you bought, and the consumer rights where you live."],
-  ["My tracking says delivered but I have nothing. What now?", "Call us. We'll help you check the delivery details and gather what you need to raise it with the store or carrier."],
   ["The item arrived damaged or wrong. Can you help?", "We'll walk you through documenting it and deciding whether to ask for a return, a replacement, or a refund."],
+  ["Will you ask for my password or card number?", "Never. Don't share passwords, verification codes, or full card details with anyone who contacts you about an order."],
   ["Do you work for any shopping companies?", "No, and we never pose as one. We only work for the person calling."],
   ["How do I get started?", "Call (855) 202-5091 and tell us what happened. Keep your order number and dates close by."],
 ] as const;
@@ -374,8 +585,8 @@ function FaqSection() {
     <section className="hd-section" id="faqs">
       <div className="hd-wrap hd-faq-grid">
         <div>
-          <h2 className="hd-h2">Questions people ask first.</h2>
-          <p className="hd-lede">Plain answers about what we can and can't do.</p>
+          <h2 className="hd-h2">Common questions.</h2>
+          <p className="hd-lede">Quick answers before you call us.</p>
           <p style={{ marginTop: "1.4rem" }}><Link className="hd-link" to="/disclaimer">Read the full disclaimer <ArrowUpRight aria-hidden="true" /></Link></p>
         </div>
         <Accordion collapsible className="hd-faq-list" type="single">
@@ -398,11 +609,11 @@ function CloseSection() {
       <div aria-hidden="true" className="hd-close-shade" />
       <div className="hd-wrap hd-close-in">
         <div>
-          <h2>Stop refreshing the tracking page.</h2>
-          <p>Call us, explain what happened, and leave with a clear idea of what to do next.</p>
+          <h2>Still stuck? Talk to a person.</h2>
+          <p>Skip the chatbot loop. Call, explain what happened once, and leave with a clear idea of what to do next.</p>
         </div>
         <div className="hd-close-card">
-          <small>Call the desk</small>
+          <small><Clock aria-hidden="true" /> Call the desk</small>
           <a className="hd-phone" href={phoneHref}>{phoneLabel}</a>
           <CallButton label="Call now" ink />
         </div>
@@ -418,6 +629,10 @@ export function HomePage() {
       <main>
         <HeroSection />
         <TrustBar />
+        <StatsStrip />
+        <IssueGrid />
+        <CoverageSection />
+        <ToolsSection />
         <ProblemFinder />
         <ReadySection />
         <ScopeSection />
