@@ -106,20 +106,27 @@ export function SiteFooter() {
           </div>
           <div className="hd-footer-col">
             <h2>Fine print</h2>
-            <Link to="/privacy-policy">Privacy policy</Link>
-            <Link to="/terms-of-service">Terms of service</Link>
+            <Link to="/about">About Us</Link>
+            <Link to="/privacy-policy">Privacy Policy</Link>
+            <Link to="/terms-of-service">Terms and Conditions</Link>
             <Link to="/disclaimer">Disclaimer</Link>
           </div>
           <div className="hd-footer-col">
             <h2>Talk to a person</h2>
             <a href={phoneHref}>{phoneLabel}</a>
-            <Link to="/contact">Contact page</Link>
+            <Link to="/contact">Contact Us</Link>
           </div>
         </div>
         <p className="hd-footer-note">
           Ecom Help Desk is an independent assistance and informational service. We are not a retailer, marketplace, payment processor, or delivery company. We cannot guarantee refunds, replacements, deliveries, or outcomes.
         </p>
-        <div className="hd-footer-bottom">© 2026 Ecom Help Desk. All rights reserved.</div>
+        <address className="hd-footer-address">
+          <strong>Speed Sphere LLC</strong><br />
+          33983 US-50<br />
+          Londonderry, OH 45647<br />
+          United States
+        </address>
+        <div className="hd-footer-bottom">© 2026 Speed Sphere LLC. All rights reserved. Ecom Help Desk is operated by Speed Sphere LLC.</div>
       </div>
     </footer>
   );
@@ -647,50 +654,67 @@ export function HomePage() {
 }
 
 const legalPages = {
-  "privacy-policy": {
-    eyebrow: "Your information",
-    title: "Privacy policy",
-    intro: "This policy describes how Ecom Help Desk handles information when you visit this website or contact us. It is written for the service as described here and should be reviewed against actual business practices before publication.",
-    updated: "Last updated: November 2026",
+  about: {
+    title: "About Us",
+    intro: "Ecom Help Desk is an independent online-shopping assistance service operated by Speed Sphere LLC.",
+    updated: "Last updated: December 2026",
     sections: [
-      ["Information you choose to share", "You can use the date planner and message builder without creating an account. The message builder creates its draft in your browser; Ecom Help Desk does not store the details you enter into the tools. If you contact us by phone or email, we may receive the information you decide to share in that conversation."],
+      ["Who we are", "Ecom Help Desk is operated by Speed Sphere LLC (display name: Speed Sphere), located at 33983 US-50, Londonderry, OH 45647, United States."],
+      ["What we do", "We offer independent, general guidance for common online-shopping concerns, such as a missing parcel, a delayed refund, a duplicate charge, or an account problem. We help you organize your order details and prepare what to ask the retailer or service provider involved."],
+      ["What we are not", "Ecom Help Desk is not a retailer, marketplace, payment processor, or delivery company, and we are not the official support team of any store or brand. We do not sell products on this website. Please read our Disclaimer for more detail."],
+      ["Get in touch", "You can reach us using the contact method listed on our Contact Us page."],
+    ],
+  },
+  "privacy-policy": {
+    title: "Privacy Policy",
+    intro: "This policy describes how Ecom Help Desk, operated by Speed Sphere LLC, handles information when you visit this website or contact us.",
+    updated: "Last updated: December 2026",
+    sections: [
+      ["Who is responsible", "This website is operated by Speed Sphere LLC, 33983 US-50, Londonderry, OH 45647, United States (\"Speed Sphere\", \"we\", \"us\"). References to Ecom Help Desk are to the service we operate through this website."],
+      ["Information you choose to share", "You can use the date planner and message builder without creating an account. The message builder creates its draft in your browser; Ecom Help Desk does not store the details you enter into the tools. If you contact us by phone, we may receive the information you decide to share in that conversation."],
       ["How information may be used", "Information you choose to send may be used to respond to your inquiry, provide the guidance you requested, and maintain the safety and operation of this website. Do not send shopping account passwords, payment card details, verification codes, or other sensitive credentials."],
-      ["Website activity and cookies", "The website may receive basic technical information required to deliver a page, such as your browser type and the page requested. [Confirm whether the published website uses analytics, advertising, cookies, or similar tracking before launch, and update this section if it does.]"],
-      ["Sharing and retention", "Ecom Help Desk does not sell personal information. Information may be handled by service providers necessary to operate communications and the website, subject to their applicable arrangements. [Add confirmed retention practices, service providers, and contact channels before publishing this policy.]"],
-      ["Your choices", "You may choose not to share personal information beyond what is needed to contact you. Privacy rights depend on where you live and the actual business location and practices; [add the applicable rights request process and response contact after confirming them]."],
-      ["Children and changes", "This service is intended for a general consumer audience and is not directed to children under 13. We may update this policy when our practices or legal requirements change. The effective date above should be updated whenever the policy is revised."],
-      ["Contact about privacy", "Contact Ecom Help Desk using the details on the Contact page. [Add and confirm a business contact address and the applicable privacy contact before this policy is published.]"],
+      ["Website activity and cookies", "The website may receive basic technical information required to deliver a page, such as your browser type and the page requested. This website also loads a Google tag, which may collect technical and usage information such as your IP address, device and browser details, and pages visited, and may use cookies or similar technologies. Google handles that information under its own privacy policy. You can manage cookies through your browser settings."],
+      ["Sharing and retention", "Ecom Help Desk does not sell personal information. Information may be handled by service providers necessary to operate communications and the website, subject to their applicable arrangements."],
+      ["Your choices", "You may choose not to share personal information beyond what is needed to contact you. Depending on where you live, you may have rights regarding your personal information; to make a request, contact us using the details on the Contact Us page."],
+      ["Children and changes", "This service is intended for a general consumer audience and is not directed to children under 13. We may update this policy when our practices or legal requirements change, and the date above will be updated when we do."],
+      ["Contact about privacy", "For privacy questions, contact Speed Sphere LLC, 33983 US-50, Londonderry, OH 45647, United States, or use the contact method on the Contact Us page. Please also see our Terms and Conditions and Disclaimer."],
     ],
   },
   "terms-of-service": {
-    eyebrow: "Before you use our service",
-    title: "Terms of service",
-    intro: "These terms describe the intended use of the Ecom Help Desk website and general shopping-assistance service. They are a working draft for the service described here and should be reviewed for the actual business and the laws that apply before publication.",
-    updated: "Last updated: November 2026",
+    title: "Terms and Conditions",
+    intro: "These terms describe the use of the Ecom Help Desk website and independent shopping-assistance service, operated by Speed Sphere LLC.",
+    updated: "Last updated: December 2026",
     sections: [
+      ["Who we are", "This website and the Ecom Help Desk service are operated by Speed Sphere LLC (display name: Speed Sphere), 33983 US-50, Londonderry, OH 45647, United States. By using the website you agree to these Terms and Conditions, our Privacy Policy, and our Disclaimer. If you do not agree, please do not use the website."],
       ["What Ecom Help Desk provides", "Ecom Help Desk offers independent, general informational guidance to help consumers organize information and prepare questions about common online-shopping issues. We may suggest information to review and ways to prepare for contacting the retailer or service provider involved."],
-      ["Independent service and limits", "Ecom Help Desk is not a retailer, marketplace, delivery company, payment provider, law firm, or official support team for another company. We do not access or control shopping accounts, shipping systems, or payment accounts. Only the relevant business can make decisions under its policies or process a refund, return, replacement, delivery update, or account change."],
+      ["Independent shopping assistance", "Ecom Help Desk is an independent service. We are not a retailer, marketplace, delivery company, payment provider, law firm, or official support team for another company, and we do not sell products through this website. Only the relevant business can make decisions under its policies or process a refund, return, replacement, delivery update, or account change. We do not access or control shopping accounts, shipping systems, or payment accounts."],
+      ["Third-party retailers and websites", "Any retailer, marketplace, carrier, payment provider, or other third-party website mentioned or linked from this site is operated independently under its own terms and privacy policy. Purchases, payments, shipping, returns, refunds, and exchanges are governed by that third party's policies, and we do not control those transactions. Third-party names, logos, and trademarks belong to their respective owners, and their mention does not imply affiliation or endorsement."],
+      ["Product information and pricing", "Product details, prices, availability, discounts, and promotions can change at any time and may be incomplete or out of date. Please confirm product information and final purchase conditions with the retailer before you buy. See our Shopping Disclaimer on the Disclaimer page for more detail."],
       ["No outcome or professional-advice guarantee", "Information on this website is general and is not legal, financial, or professional advice. Individual policies, purchase terms, and consumer rights vary. We do not promise a particular result, response time, refund, replacement, delivery, or other outcome."],
       ["Your use of the tools", "The date planner is an organizational aid and relies on the dates you enter; it does not determine your retailer’s rules. The message builder creates a draft for you to review. You are responsible for checking its contents and choosing whether to send it."],
       ["Using this site", "Use the website lawfully and do not interfere with its operation, attempt to gain unauthorized access, or provide information you are not entitled to share. Do not submit passwords, full payment-card information, or verification codes."],
       ["Website content and availability", "We aim to keep the website useful, but information can be incomplete, change, or become out of date. The site and tools are offered as available and may be changed or unavailable from time to time."],
-      ["Details to confirm", "[Add confirmed governing-law, dispute-resolution, limitation-of-liability, company identity, and service-contact language after obtaining appropriate legal review. Do not treat this draft as a complete jurisdiction-specific contract.]"],
-      ["Contact", "For questions about these terms, use the contact details on the Contact page. The terms should display a confirmed effective date and be made available before the service is used."],
+      ["Limitation of responsibility", "To the extent permitted by applicable law, Speed Sphere LLC is not responsible for losses arising from your reliance on general information on this website or from the actions of third-party retailers, carriers, or payment providers. Nothing in these terms limits any rights or remedies you have under consumer protection laws that cannot be excluded."],
+      ["Contact", "For questions about these terms, contact Speed Sphere LLC, 33983 US-50, Londonderry, OH 45647, United States, or use the contact method on the Contact Us page."],
     ],
   },
   disclaimer: {
-    eyebrow: "Clear about what we do",
     title: "Disclaimer",
-    intro: "A straightforward description of the boundaries of Ecom Help Desk’s independent shopping-assistance service.",
-    updated: "Last updated: November 2026",
+    intro: "Our Shopping Disclaimer: a plain description of what Ecom Help Desk, operated by Speed Sphere LLC, does and does not do.",
+    updated: "Last updated: December 2026",
     sections: [
-      ["Independent informational assistance", "Ecom Help Desk is an independent assistance and informational service. We are not a retailer, marketplace, payment processor, delivery company, or official retailer support service, and we are not affiliated with or endorsed by those businesses."],
+      ["Our role", "Ecom Help Desk provides independent shopping assistance, general product and order information, and guidance to help you prepare for dealing with an online retailer. This website does not sell products directly, and we do not process orders or payments for any purchase."],
+      ["No affiliation or endorsement", "We are not officially affiliated with, endorsed by, or sponsored by any third-party retailer, marketplace, manufacturer, brand, carrier, or payment provider unless we say so explicitly. Any mention of a company is for information only."],
+      ["Information can change", "Product specifications, descriptions, prices, availability, discounts, and promotional offers are set by the retailer and may change without notice. Information we provide may be incomplete or out of date, so please verify product details and the final purchase conditions with the actual retailer before you buy."],
+      ["Third-party purchases and policies", "Any purchase you make elsewhere, including payment, shipping, returns, refunds, and exchanges, is subject to that retailer's own policies. We do not control third-party transactions and cannot change, cancel, or refund them unless we explicitly state otherwise. Third-party websites operate under their own terms and privacy policies, which we encourage you to read."],
+      ["Trademarks", "All third-party trademarks, logos, and brand names mentioned on this website belong to their respective owners and are used for identification only."],
+      ["Compensation disclosure", "If Ecom Help Desk receives advertising, affiliate, or referral compensation in connection with a link or recommendation, we will disclose it clearly where it applies."],
       ["No access to external accounts", "We do not access, control, or act within your online-shopping accounts, retailer systems, payment accounts, or delivery-provider systems. Do not share your password, one-time codes, or sensitive payment information."],
-      ["General information, not decisions", "Guidance is general information to help you organize your situation and prepare questions. The retailer, marketplace, payment provider, or delivery provider involved makes decisions under its own processes and terms. Ecom Help Desk cannot issue or authorize refunds, returns, replacements, delivery changes, or account actions."],
-      ["No guaranteed result", "Return eligibility, delivery outcomes, payment decisions, and refunds depend on the relevant business’s policies, purchase conditions, and applicable consumer protections. Ecom Help Desk cannot guarantee a refund, replacement, delivery, response, or other outcome."],
+      ["General information, not decisions", "Guidance is general information to help you organize your situation and prepare questions. The retailer, marketplace, payment provider, or delivery provider involved makes decisions under its own processes and terms. Ecom Help Desk cannot issue or authorize refunds, returns, replacements, delivery changes, or account actions, and cannot guarantee a refund, replacement, delivery, response, or other outcome."],
       ["Date planner and message builder", "The date planner reflects only the dates you provide and does not establish a return window. Check the specific terms of purchase with the retailer. The message builder prepares wording for you to review; it does not send the message for you or verify that its information is correct."],
       ["No legal or financial advice", "The information on this website is not legal, financial, or professional advice. If you need advice about your rights or a financial matter, consult a qualified professional in your area."],
-      ["Contact", "For questions about this disclaimer or independent guidance, visit our Contact page. [Confirm and publish appropriate contact details before launch.]"],
+      ["Limitation of responsibility", "To the extent permitted by law, Speed Sphere LLC is not liable for decisions made or losses incurred in reliance on general information on this website or because of the acts of third parties. This disclaimer does not affect any consumer rights that cannot legally be limited."],
+      ["Contact", "Questions about this disclaimer can be sent to Speed Sphere LLC, 33983 US-50, Londonderry, OH 45647, United States, or through the Contact Us page. See also our Terms and Conditions and Privacy Policy."],
     ],
   },
 } as const;
@@ -760,6 +784,12 @@ export function ContactPage() {
               <Link className="hd-link" to="/disclaimer">Read the disclaimer <ArrowUpRight aria-hidden="true" /></Link>
             </div>
           </div>
+          <address className="hd-contact-note hd-contact-address">
+            <strong>Speed Sphere LLC</strong><br />
+            33983 US-50<br />
+            Londonderry, OH 45647<br />
+            United States
+          </address>
           <p className="hd-contact-note">Calls are for general guidance only. Ecom Help Desk is independent and is not the store, carrier, or payment provider involved in your order.</p>
         </div>
       </main>

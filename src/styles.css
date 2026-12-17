@@ -383,3 +383,7 @@
 .hd-issue-call svg { width: 1rem; height: 1rem; }
 @media (max-width: 960px) { .hd-issue-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .hd-issue-grid { grid-template-columns: 1fr; } }
+
+.hd-footer-address { margin-top: 1rem; font-style: normal; font-size: 0.9rem; line-height: 1.6; color: #cdd4e6; }
+.hd-footer-address strong { color: #fff; }
+.hd-contact-address { font-style: normal; line-height: 1.6; }
